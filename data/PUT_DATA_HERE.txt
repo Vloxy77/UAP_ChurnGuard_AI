@@ -1,0 +1,1 @@
+Letakkan file cell2celltrain.csv di dalam folder data/ ini.
