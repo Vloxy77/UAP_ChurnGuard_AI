@@ -203,6 +203,6 @@ Aplikasi akan terbuka secara otomatis di browser pada alamat `http://localhost:8
 | :--- | :--- |
 | **Nama** | Ahmad Ramadhan |
 | **NIM** | 202510370110112 |
-| **Program Studi** | Informatika |
+| **Program Studi** | Teknik Informatika |
 | **Institusi** | Universitas Muhammadiyah Malang |
 | **Mata Kuliah** | Praktikum Pembelajaran Mesin (UAP) |
