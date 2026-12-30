@@ -1,20 +1,23 @@
 # 🛡️ ChurnGuard AI — Telecom Customer Retention Analytics
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-REST%20API-000000?style=for-the-badge&logo=flask&logoColor=white)
-![XGBoost](https://img.shields.io/badge/XGBoost-72.01%25-22D3EE?style=for-the-badge)
-![Random Forest](https://img.shields.io/badge/Random%20Forest-71.67%25-6366F1?style=for-the-badge)
+[![Live Demo](https://img.shields.io/badge/%F0%9F%9A%80%20Live%20Demo-Buka%20Dashboard%20Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://uapchurnguardai-kkxatedmkcsvddupxuryfs.streamlit.app/) ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-REST%20API-000000?style=for-the-badge&logo=flask&logoColor=white) ![XGBoost](https://img.shields.io/badge/XGBoost-72.01%25-22D3EE?style=for-the-badge) ![Random Forest](https://img.shields.io/badge/Random%20Forest-71.67%25-6366F1?style=for-the-badge)
+
+> **🌐 Akses Aplikasi Langsung:** **<https://uapchurnguardai-kkxatedmkcsvddupxuryfs.streamlit.app/>**\
+> *(Klik tombol **Live Demo** di atas atau tautan ini untuk mencoba simulasi prediksi, threshold tuning, dan batch prediction CSV secara online tanpa perlu instalasi lokal.)*
+
+---
 
 ## 👋 Perkenalan Proyek
 
 **ChurnGuard AI** adalah platform analitik *end-to-end* berbasis *Machine Learning* untuk memprediksi risiko pelanggan telekomunikasi berhenti berlangganan (*customer churn*) menggunakan dataset **Cell2Cell** (`51.047 baris × 58 kolom`).
 
 Proyek ini dikembangkan untuk memenuhi **Ujian Akhir Praktikum (UAP) Pembelajaran Mesin** dengan pendekatan yang tidak hanya fokus pada akurasi model, tetapi juga siap digunakan secara nyata melalui:
+
 * **Dashboard Interaktif Streamlit** (tema *Dark Cyber-Telemetry*) untuk simulasi prediksi tunggal, analisis batch CSV, kalkulasi dampak bisnis (*Revenue at Risk*), serta visualisasi *Feature Importance*.
 * **REST API Berbasis Flask** (`api/app.py`) agar model prediksi dapat diintegrasikan dengan aplikasi eksternal melalui HTTP JSON.
 
 **Identitas Pengembang:**
+
 * **Nama:** Ahmad Ramadhan
 * **NIM:** 202510370110112
 * **Program Studi:** Informatika — Universitas Muhammadiyah Malang
@@ -46,16 +49,19 @@ Proyek ini dikembangkan untuk memenuhi **Ujian Akhir Praktikum (UAP) Pembelajara
 ## 📸 Tampilan Dashboard
 
 ### 1. Halaman Utama & Simulasi Prediksi
+
 Menampilkan *hero banner*, 4 kartu KPI utama (*Model Aktif*, *Akurasi XGBoost*, *Akurasi Random Forest*, *Threshold Aktif*), sidebar konfigurasi model & *threshold slider*, serta form parameter pelanggan.
 
 ![Dashboard Utama ChurnGuard AI](assets/dashboard_home.png)
 
 ### 2. Batch Prediction & Revenue at Risk (Upload CSV)
-Pada pengujian terhadap **51.047 pelanggan**, sistem mendeteksi **9.556 pelanggan (18,7%)** berisiko churn dengan estimasi **Revenue at Risk sebesar $561.711,94 per bulan**, dilengkapi filter risiko (*Tinggi/Sedang/Rendah*) dan tombol ekspor `.CSV`.
+
+Pada pengujian terhadap **51.047 pelanggan**, sistem mendeteksi **9.556 pelanggan (18,7%)** berisiko churn dengan estimasi **Revenue at Risk sebesar \$561.711,94 per bulan**, dilengkapi filter risiko (*Tinggi/Sedang/Rendah*) dan tombol ekspor `.CSV`.
 
 ![Batch Prediction & Revenue at Risk](assets/batch_prediction.png)
 
 ### 3. Top 10 Fitur Paling Berpengaruh & Perbandingan Model
+
 Visualisasi *Feature Importance* dari **XGBoost** serta tabel perbandingan performa evaluasi antara **XGBoost** dan **Random Forest**.
 
 ![Feature Importance & Perbandingan Model](assets/feature_importance.png)
@@ -72,16 +78,18 @@ Visualisasi *Feature Importance* dari **XGBoost** serta tabel perbandingan perfo
 | **Random Forest** | 71.67% | 0.1408 | Model pembanding (*baseline ensemble*) |
 
 ### Top 10 Fitur Paling Berpengaruh (XGBoost)
+
 Berdasarkan grafik *Feature Importance*, faktor utama yang memengaruhi keputusan pelanggan untuk *churn* adalah:
-1. `CurrentEquipmentDays` *(Usia pemakaian perangkat saat ini)*
-2. `RetentionCalls` *(Jumlah panggilan ke tim retensi)*
-3. `MonthsInService` *(Lama berlangganan)*
-4. `HandsetRefurbished` *(Status perangkat rekondisi)*
-5. `HandsetWebCapable` *(Kemampuan akses web perangkat)*
-6. `MonthlyMinutes` *(Total menit pemakaian bulanan)*
-7. `PercChangeMinutes` *(Perubahan persentase menit pemakaian)*
-8. `RespondsToMailOffers` *(Respons terhadap penawaran surat/promo)*
-9. `TotalRecurringCharge` *(Total biaya langganan tetap)*
+
+ 1. `CurrentEquipmentDays` *(Usia pemakaian perangkat saat ini)*
+ 2. `RetentionCalls` *(Jumlah panggilan ke tim retensi)*
+ 3. `MonthsInService` *(Lama berlangganan)*
+ 4. `HandsetRefurbished` *(Status perangkat rekondisi)*
+ 5. `HandsetWebCapable` *(Kemampuan akses web perangkat)*
+ 6. `MonthlyMinutes` *(Total menit pemakaian bulanan)*
+ 7. `PercChangeMinutes` *(Perubahan persentase menit pemakaian)*
+ 8. `RespondsToMailOffers` *(Respons terhadap penawaran surat/promo)*
+ 9. `TotalRecurringCharge` *(Total biaya langganan tetap)*
 10. `CreditRating` *(Peringkat kredit pelanggan)*
 
 ---
@@ -117,6 +125,7 @@ UAP_ChurnGuard_AI/
 ## 🚀 Cara Menjalankan Proyek Secara Lokal
 
 ### 1. Clone Repository & Aktifkan Virtual Environment
+
 ```powershell
 git clone https://github.com/Vloxy77/UAP_ChurnGuard_AI.git
 cd UAP_ChurnGuard_AI
@@ -125,21 +134,26 @@ python -m venv .venv
 ```
 
 ### 2. Install Dependencies
+
 ```powershell
 pip install -r requirements.txt
 pip install -r api/requirements.txt
 ```
 
 ### 3. Jalankan Dashboard Streamlit
+
 ```powershell
 streamlit run src/app.py
 ```
+
 Akses dashboard di browser melalui `http://localhost:8501`.
 
 ### 4. Jalankan REST API Flask *(Opsional / Terminal Terpisah)*
+
 ```powershell
 python api/app.py
 ```
+
 Server API akan berjalan di `http://127.0.0.1:5000`.
 
 ---
@@ -147,13 +161,17 @@ Server API akan berjalan di `http://127.0.0.1:5000`.
 ## 🔌 Dokumentasi REST API
 
 ### `GET /health`
+
 Memeriksa status server dan memastikan file model berhasil dimuat.
+
 ```powershell
 Invoke-RestMethod -Uri "http://localhost:5000/health"
 ```
 
 ### `POST /api/predict`
+
 Mengirim data fitur pelanggan untuk mendapatkan prediksi risiko churn beserta rekomendasi retensi.
+
 ```powershell
 Invoke-RestMethod -Uri "http://localhost:5000/api/predict" `
   -Method Post `
@@ -162,6 +180,7 @@ Invoke-RestMethod -Uri "http://localhost:5000/api/predict" `
 ```
 
 Contoh respons JSON:
+
 ```json
 {
   "churn_percentage": 26.9,
@@ -177,3 +196,4 @@ Contoh respons JSON:
     "Pemakaian menit rendah: Edukasi pelanggan terkait manfaat paket/kuota saat ini."
   ]
 }
+```
