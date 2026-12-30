@@ -1,208 +1,193 @@
-# 📡 ChurnGuard AI — Telecom Customer Churn Prediction
+# 🛡️ ChurnGuard AI — Telecom Customer Retention Analytics
 
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![XGBoost](https://img.shields.io/badge/XGBoost-189AB4?style=for-the-badge) ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white) ![Plotly](https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&logo=plotly&logoColor=white) ![Status](https://img.shields.io/badge/Status-Live%20Deployed-22D3EE?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-REST%20API-000000?style=for-the-badge&logo=flask&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-72.01%25-22D3EE?style=for-the-badge)
+![Random Forest](https://img.shields.io/badge/Random%20Forest-71.67%25-6366F1?style=for-the-badge)
 
-> **Ujian Akhir Praktikum (UAP) Pembelajaran Mesin**\
-> **Tema:** Technology (`Tabular Data`) — *Predictive Analytics for Telecom Customer Retention*
+## 👋 Perkenalan Proyek
 
----
+**ChurnGuard AI** adalah platform analitik *end-to-end* berbasis *Machine Learning* untuk memprediksi risiko pelanggan telekomunikasi berhenti berlangganan (*customer churn*) menggunakan dataset **Cell2Cell** (`51.047 baris × 58 kolom`).
 
-## 📑 Daftar Isi
+Proyek ini dikembangkan untuk memenuhi **Ujian Akhir Praktikum (UAP) Pembelajaran Mesin** dengan pendekatan yang tidak hanya fokus pada akurasi model, tetapi juga siap digunakan secara nyata melalui:
+* **Dashboard Interaktif Streamlit** (tema *Dark Cyber-Telemetry*) untuk simulasi prediksi tunggal, analisis batch CSV, kalkulasi dampak bisnis (*Revenue at Risk*), serta visualisasi *Feature Importance*.
+* **REST API Berbasis Flask** (`api/app.py`) agar model prediksi dapat diintegrasikan dengan aplikasi eksternal melalui HTTP JSON.
 
- 1. [Deskripsi Proyek](#-deskripsi-proyek)
- 2. [Tautan Demo & Repositori](#-tautan-demo--repositori)
- 3. [Latar Belakang & Tujuan](#-latar-belakang--tujuan)
- 4. [Deskripsi Dataset](#-deskripsi-dataset)
- 5. [Tahapan Preprocessing & Modeling](#-tahapan-preprocessing--modeling)
- 6. [Hasil Evaluasi & Perbandingan Model](#-hasil-evaluasi--perbandingan-model)
- 7. [Tampilan Dashboard & Visualisasi](#-tampilan-dashboard--visualisasi)
- 8. [Analisis & Kesimpulan](#-analisis--kesimpulan)
- 9. [Struktur Proyek](#-struktur-proyek)
-10. [Cara Menjalankan Secara Lokal](#-cara-menjalankan-secara-lokal)
-11. [Identitas Pengembang](#-identitas-pengembang)
-
----
-
-## 📌 Deskripsi Proyek
-
-**ChurnGuard AI** adalah sistem analitik prediktif berbasis *Machine Learning* yang dirancang untuk memprediksi risiko pelanggan telekomunikasi berhenti berlangganan (*customer churn*). Proyek ini membandingkan dua algoritma *ensemble learning* populer (**Random Forest** dan **XGBoost**) serta mengintegrasikannya ke dalam *web dashboard* interaktif bertema **Dark Cyber-Telemetry / Command Center** menggunakan **Streamlit** dan **Plotly**.
+**Identitas Pengembang:**
+* **Nama:** Ahmad Ramadhan
+* **NIM:** 202510370110112
+* **Program Studi:** Informatika — Universitas Muhammadiyah Malang
+* **Repository:** `Vloxy77/UAP_ChurnGuard_AI`
 
 ---
 
-## 🌐 Tautan Demo & Repositori
+## ✨ Fitur Utama
 
-* **Live App (Streamlit Community Cloud):** <https://uapchurnguardai-kkxatedmkcsvddupxuryfs.streamlit.app>
-* **Repositori GitHub:** <https://github.com/Vloxy77/UAP_ChurnGuard_AI>
-
----
-
-## 🎯 Latar Belakang & Tujuan
-
-Dalam industri telekomunikasi, biaya untuk mendapatkan pelanggan baru (*Customer Acquisition Cost*) jauh lebih tinggi dibandingkan mempertahankan pelanggan lama. Oleh karena itu, deteksi dini terhadap pelanggan yang berisiko *churn* menjadi langkah strategis yang krusial.
-
-**Tujuan utama proyek ini:**
-
-1. Mengolah dan membersihkan dataset tabular berskala besar (*Cell2Cell Telecom Churn*).
-2. Membangun serta membandingkan performa model klasifikasi **Random Forest** dan **XGBoost**.
-3. Mengevaluasi model menggunakan metrik **Accuracy**, **Precision**, **Recall**, dan **F1-Score**.
-4. Menyediakan antarmuka web interaktif untuk simulasi prediksi *churn* secara *real-time* beserta rekomendasi tindakan retensi.
-
----
-
-## 📊 Deskripsi Dataset
-
-* **Nama Dataset:** Cell2Cell Telecom Churn (`data/cell2celltrain.csv`)
-* **Jenis Data:** Tabular (Klasifikasi Biner)
-* **Ukuran Awal Dataset:** `51.047` baris × `58` kolom
-* **Target Prediksi:** `Churn` (`Yes` / `1` = Berhenti berlangganan, `No` / `0` = Bertahan)
-* **Pembagian Data (*Train-Test Split*):**
-  * **Data Latih (*Train*):** `40.837` baris × `56` fitur (`80%`)
-  * **Data Uji (*Test*):** `10.210` baris × `56` fitur (`20%`)
-
-### Fitur Utama yang Digunakan pada Simulasi Dashboard
-
-| Nama Fitur | Deskripsi |
-| :--- | :--- |
-| `MonthlyRevenue` | Total tagihan bulanan pelanggan (USD) |
-| `MonthlyMinutes` | Rata-rata menit pemakaian per bulan |
-| `TotalRecurringCharge` | Biaya langganan tetap per bulan (USD) |
-| `MonthsInService` | Lama masa berlangganan pelanggan (bulan) |
-| `CustomerCareCalls` | Frekuensi panggilan ke layanan pelanggan (CS) |
-| `DroppedCalls` | Jumlah panggilan yang terputus |
-| `OverageMinutes` | Jumlah menit pemakaian di atas kuota |
-| `AgeHH1` | Usia kepala rumah tangga / pelanggan utama |
-| `IncomeGroup` | Kelompok tingkat pendapatan pelanggan (skala 0–9) |
+1. **Simulasi Prediksi Tunggal (*Single Customer Prediction*)**
+   * Pengguna dapat memasukkan metrik utama pelanggan (*Tagihan Bulanan*, *Menit Pemakaian/Bulan*, dan *Biaya Langganan Tetap*), sementara fitur lainnya otomatis diisi menggunakan nilai median/modus dataset Cell2Cell.
+   * Menampilkan *Gauge Chart* probabilitas risiko churn serta **Rekomendasi Aksi Retensi Otomatis**.
+2. **Threshold Tuning Dinamis (`0.10` – `0.90`)**
+   * Slider ambang batas di sidebar memungkinkan pengguna mengatur sensitivitas deteksi churn secara *real-time* (default `0.40`).
+   * Sangat relevan untuk menangani *imbalanced dataset* agar tim bisnis dapat menyeimbangkan *precision* dan *recall*.
+3. **Batch Prediction & Revenue at Risk (Upload CSV)**
+   * Mampu memproses puluhan ribu baris pelanggan sekaligus (misalnya `cell2celltrain.csv` / `cell2cellholdout.csv`).
+   * Otomatis menghitung **Revenue at Risk / Bulan** (total `MonthlyRevenue` dari pelanggan yang terdeteksi berisiko churn).
+   * Dilengkapi filter level risiko (*Tinggi / Sedang / Rendah*) dan tombol **Download Hasil Prediksi (.CSV)**.
+4. **Perbandingan Model & Feature Importance (Plotly)**
+   * Grafik horizontal interaktif menampilkan **Top 10 Fitur Paling Berpengaruh** pada model XGBoost.
+   * Tabel perbandingan metrik evaluasi antara **XGBoost** dan **Random Forest**.
+5. **REST API Ready (Flask)**
+   * Endpoint `GET /health` untuk memeriksa kesiapan server dan status pemuatan model.
+   * Endpoint `POST /api/predict` untuk prediksi churn pelanggan dalam format JSON lengkap dengan `risk_level` dan `recommendations`.
 
 ---
 
-## ⚙️ Tahapan Preprocessing & Modeling
+## 📸 Tampilan Dashboard
 
-### 1. Data Preprocessing
+### 1. Halaman Utama & Simulasi Prediksi
+Menampilkan *hero banner*, 4 kartu KPI utama (*Model Aktif*, *Akurasi XGBoost*, *Akurasi Random Forest*, *Threshold Aktif*), sidebar konfigurasi model & *threshold slider*, serta form parameter pelanggan.
 
-1. **Penanganan Nilai Hilang (*Missing Values*):**
-   * Kolom numerik diisi menggunakan nilai **median**.
-   * Kolom kategorikal diisi menggunakan nilai **modus**.
-2. **Encoding Fitur Kategorikal:**
-   * Seluruh fitur bertipe kategorikal dikonversi menjadi numerik menggunakan **`LabelEncoder`**, dan objek encoder disimpan di `models/metadata.pkl` untuk konsistensi saat inferensi di aplikasi web.
-3. **Splitting Data:**
-   * Dataset dibagi menjadi `80%` data latih dan `20%` data uji secara terukur.
+![Dashboard Utama ChurnGuard AI](assets/dashboard_home.png)
 
-### 2. Arsitektur Model yang Dibandingkan
+### 2. Batch Prediction & Revenue at Risk (Upload CSV)
+Pada pengujian terhadap **51.047 pelanggan**, sistem mendeteksi **9.556 pelanggan (18,7%)** berisiko churn dengan estimasi **Revenue at Risk sebesar $561.711,94 per bulan**, dilengkapi filter risiko (*Tinggi/Sedang/Rendah*) dan tombol ekspor `.CSV`.
 
-* **Random Forest Classifier:**
-  * Algoritma *bagging* berbasis kumpulan pohon keputusan (*decision trees*) yang dilatih secara paralel.
-  * Menggunakan kompresi model (`compress=3`) agar ukuran file tetap ringan dan optimal saat di-*deploy* ke GitHub serta Streamlit Cloud.
-* **XGBoost Classifier (*Extreme Gradient Boosting*):**
-  * Algoritma *gradient boosting* yang membangun pohon secara sekuensial untuk memperbaiki kesalahan prediksi dari pohon sebelumnya.
+![Batch Prediction & Revenue at Risk](assets/batch_prediction.png)
+
+### 3. Top 10 Fitur Paling Berpengaruh & Perbandingan Model
+Visualisasi *Feature Importance* dari **XGBoost** serta tabel perbandingan performa evaluasi antara **XGBoost** dan **Random Forest**.
+
+![Feature Importance & Perbandingan Model](assets/feature_importance.png)
 
 ---
 
-## 📈 Hasil Evaluasi & Perbandingan Model
+## 📊 Evaluasi Model & Insight Data
 
-Evaluasi dilakukan pada **10.210 data uji** dengan hasil perbandingan sebagai berikut:
+### Perbandingan Performa Model
 
-| No | Model | Accuracy | Precision | Recall | F1-Score |
-| :---: | :--- | :---: | :---: | :---: | :---: |
-| 1 | **Random Forest** | 0.7167 (`71,67%`) | 0.5590 | 0.0806 | 0.1408 |
-| 2 | **XGBoost (Terbaik)** | **0.7201 (`72,01%`)** | **0.5629** | **0.1278** | **0.2083** |
+| Model | Accuracy (%) | F1-Score | Keterangan |
+| :--- | :---: | :---: | :--- |
+| **XGBoost** *(Direkomendasikan)* | **72.01%** | **0.2063** | Unggul di seluruh metrik evaluasi |
+| **Random Forest** | 71.67% | 0.1408 | Model pembanding (*baseline ensemble*) |
 
-### Perbandingan Singkat
-
-* **Selisih Accuracy:** XGBoost unggul **+0,34%** dibanding Random Forest.
-* **Selisih F1-Score:** XGBoost unggul **+0,0675** dibanding Random Forest (`0.2083` vs `0.1408`).
-* **Selisih Recall:** XGBoost mampu menangkap lebih banyak pelanggan *churn* aktual (`12,78%` vs `8,06%`).
-
----
-
-## 🖼️ Tampilan Dashboard & Visualisasi
-
-### 1. Halaman Utama Dashboard (*Command Center*)
-
-![Dashboard ChurnGuard AI](assets/dashboard_home.jpg)
-
-### 2. Simulasi Prediksi & Perbandingan *Gauge Chart*
-
-Pada contoh simulasi menggunakan nilai default dataset, **XGBoost** menghasilkan probabilitas *churn* sebesar **25,9%** dan **Random Forest** sebesar **33,7%**, sehingga keduanya mengklasifikasikan pelanggan sebagai **AMAN (TIDAK CHURN)**.
-
-![Simulasi Prediksi ChurnGuard AI](assets/prediction_gauge.png)
-
-### 3. Evaluasi & Komparasi Performa Model
-
-![Perbandingan Model Random Forest vs XGBoost](assets/model_comparison.png)
+### Top 10 Fitur Paling Berpengaruh (XGBoost)
+Berdasarkan grafik *Feature Importance*, faktor utama yang memengaruhi keputusan pelanggan untuk *churn* adalah:
+1. `CurrentEquipmentDays` *(Usia pemakaian perangkat saat ini)*
+2. `RetentionCalls` *(Jumlah panggilan ke tim retensi)*
+3. `MonthsInService` *(Lama berlangganan)*
+4. `HandsetRefurbished` *(Status perangkat rekondisi)*
+5. `HandsetWebCapable` *(Kemampuan akses web perangkat)*
+6. `MonthlyMinutes` *(Total menit pemakaian bulanan)*
+7. `PercChangeMinutes` *(Perubahan persentase menit pemakaian)*
+8. `RespondsToMailOffers` *(Respons terhadap penawaran surat/promo)*
+9. `TotalRecurringCharge` *(Total biaya langganan tetap)*
+10. `CreditRating` *(Peringkat kredit pelanggan)*
 
 ---
 
-## 💡 Analisis & Kesimpulan
-
-1. **Model Terbaik:** **XGBoost** terbukti lebih unggul pada seluruh metrik evaluasi dibandingkan **Random Forest** pada dataset tabular *Cell2Cell Telecom Churn*.
-2. **Karakteristik Imbalanced Dataset:** Nilai *Recall* yang masih relatif rendah (`0.1278` pada XGBoost dan `0.0806` pada Random Forest) merupakan hal yang umum pada kasus *customer churn*, karena proporsi pelanggan yang bertahan jauh lebih besar dibandingkan pelanggan yang berhenti berlangganan.
-3. **Implementasi Bisnis:** Dengan menggabungkan prediksi probabilitas dan *Gauge Chart* interaktif, tim retensi dapat dengan cepat mengidentifikasi pelanggan berisiko tinggi dan memberikan intervensi berupa promo, penyesuaian paket, atau peningkatan layanan.
-
----
-
-## 🗂️ Struktur Proyek
+## 🗂️ Struktur Folder Proyek
 
 ```text
 UAP_ChurnGuard_AI/
+├── .streamlit/
+│   └── config.toml         # Konfigurasi tema Dark Cyber-Telemetry Streamlit
+├── api/
+│   ├── app.py              # REST API Flask (GET /, GET /health, POST /api/predict)
+│   └── requirements.txt    # Dependency khusus REST API
 ├── assets/
-│   ├── dashboard_home.jpg       # Screenshot halaman utama dashboard
-│   ├── prediction_gauge.png     # Screenshot simulasi prediksi & Gauge Chart
-│   └── model_comparison.png     # Screenshot tabel & grafik perbandingan model
-├── data/
-│   └── cell2celltrain.csv       # Dataset Cell2Cell Telecom Churn (51.047 × 58)
+│   ├── dashboard_home.png
+│   ├── batch_prediction.png
+│   └── feature_importance.png
 ├── models/
-│   ├── metadata.pkl             # Metadata fitur, encoder, dan hasil evaluasi
-│   ├── rf_model.pkl             # Model Random Forest (terkompresi)
-│   └── xgb_model.pkl            # Model XGBoost
+│   ├── xgb_model.pkl       # Model utama XGBoost
+│   ├── rf_model.pkl        # Model pembanding Random Forest
+│   └── metadata.pkl        # Metadata fitur & nilai default
 ├── notebooks/
-│   └── train_models.ipynb       # Notebook preprocessing, training, & evaluasi
+│   └── train_models.ipynb  # Proses EDA, preprocessing, training, & evaluasi model
 ├── src/
-│   └── app.py                   # Aplikasi web dashboard Streamlit (Cyber-Telemetry)
-├── .gitignore                   # Konfigurasi file yang diabaikan Git
-├── requirements.txt             # Daftar dependensi Python
-└── README.md                    # Dokumentasi proyek
+│   └── app.py              # Aplikasi utama Dashboard Streamlit
+├── .gitignore
+├── README.md
+└── requirements.txt
 ```
 
 ---
 
-## 🚀 Cara Menjalankan Secara Lokal
+## 🚀 Cara Menjalankan Proyek Secara Lokal
 
-### 1. Clone Repositori
-
-```bash
+### 1. Clone Repository & Aktifkan Virtual Environment
+```powershell
 git clone https://github.com/Vloxy77/UAP_ChurnGuard_AI.git
 cd UAP_ChurnGuard_AI
-```
-
-### 2. Buat dan Aktifkan Virtual Environment
-
-```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\activate
 ```
 
-### 3. Instal Seluruh Dependensi
-
-```bash
+### 2. Install Dependencies
+```powershell
 pip install -r requirements.txt
+pip install -r api/requirements.txt
 ```
 
-### 4. Jalankan Aplikasi Streamlit
-
-```bash
+### 3. Jalankan Dashboard Streamlit
+```powershell
 streamlit run src/app.py
 ```
+Akses dashboard di browser melalui `http://localhost:8501`.
 
-Aplikasi akan terbuka secara otomatis di browser pada alamat `http://localhost:8501`.
+### 4. Jalankan REST API Flask *(Opsional / Terminal Terpisah)*
+```powershell
+python api/app.py
+```
+Server API akan berjalan di `http://127.0.0.1:5000`.
 
 ---
 
-## 👤 Identitas Pengembang
+## 🔌 Dokumentasi REST API
 
-| Informasi | Detail |
-| :--- | :--- |
-| **Nama** | Ahmad Ramadhan |
-| **NIM** | 202510370110112 |
-| **Program Studi** | Teknik Informatika |
-| **Institusi** | Universitas Muhammadiyah Malang |
-| **Mata Kuliah** | Praktikum Pembelajaran Mesin (UAP) |
+### `GET /health`
+Memeriksa status server dan memastikan file model berhasil dimuat.
+```powershell
+Invoke-RestMethod -Uri "http://localhost:5000/health"
+```
+
+### `POST /api/predict`
+Mengirim data fitur pelanggan untuk mendapatkan prediksi risiko churn beserta rekomendasi retensi.
+```powershell
+Invoke-RestMethod -Uri "http://localhost:5000/api/predict" `
+  -Method Post `
+  -ContentType "application/json" `
+  -Body '{"model":"xgboost","threshold":0.4,"features":{"MonthlyRevenue":85.5,"MonthlyMinutes":120,"MonthlyCharge":60.0}}'
+```
+
+Contoh respons JSON:
+```json
+{
+  "churn_percentage": 26.9,
+  "churn_probability": 0.269,
+  "is_churn": false,
+  "model": "xgboost",
+  "prediction": "Tidak Churn",
+  "risk_level": "Rendah",
+  "threshold": 0.4,
+  "recommendations": [
+    "Risiko Rendah: Pertahankan layanan dan jadwalkan follow-up berkala.",
+    "Tagihan bulanan cukup tinggi: Pertimbangkan opsi paket yang lebih hemat.",
+    "Pemakaian menit rendah: Edukasi pelanggan terkait manfaat paket/kuota saat ini."
+  ]
+}
+```
+
+---
+
+## 💡 Referensi Tanya Jawab (Catatan Presentasi UAP)
+
+* **Kenapa memilih XGBoost sebagai model utama?**
+  XGBoost mengungguli Random Forest pada dataset Cell2Cell baik dari sisi *Accuracy* (**72.01%** vs 71.67%) maupun *F1-Score* (**0.2063** vs 0.1408) karena algoritma *gradient boosting* lebih efektif menangkap pola kesalahan prediksi secara bertahap pada data tabular berukuran besar.
+* **Kenapa nilai F1-Score relatif kecil meskipun akurasi ~72%?**
+  Karena dataset `cell2celltrain.csv` mengalami *class imbalance* (jumlah pelanggan *Tidak Churn* jauh lebih banyak daripada *Churn*). Pada kondisi ini, model default cenderung memprioritaskan kelas mayoritas. Oleh karena itu, dashboard dilengkapi fitur **Threshold Tuning** agar tim bisnis dapat menurunkan ambang batas (misalnya ke `0.40`) untuk menangkap lebih banyak pelanggan berisiko churn.
+* **Apa arti bisnis dari fitur `Revenue at Risk`?**
+  Fitur ini menjumlahkan `MonthlyRevenue` dari seluruh pelanggan yang diprediksi *Churn*. Pada uji batch terhadap 51.047 pelanggan dengan threshold `0.40`, ditemukan **9.556 pelanggan berisiko churn** dengan potensi pendapatan hilang sebesar **$561.711,94/bulan**—angka ini membantu perusahaan menentukan anggaran program retensi secara terukur.
+* **Bagaimana penanganan kolom teks/kategori saat upload CSV?**
+  Sistem mengambil urutan kolom langsung dari model (`feature_names_in_` / `get_booster().feature_names`), otomatis membuang kolom non-fitur seperti `CustomerID` dan `Churn`, serta mengonversi kolom kategorikal (misalnya `ServiceArea`, `MaritalStatus`) menjadi representasi numerik sebelum diprediksi.
