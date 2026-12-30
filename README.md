@@ -177,17 +177,3 @@ Contoh respons JSON:
     "Pemakaian menit rendah: Edukasi pelanggan terkait manfaat paket/kuota saat ini."
   ]
 }
-```
-
----
-
-## 💡 Referensi Tanya Jawab (Catatan Presentasi UAP)
-
-* **Kenapa memilih XGBoost sebagai model utama?**
-  XGBoost mengungguli Random Forest pada dataset Cell2Cell baik dari sisi *Accuracy* (**72.01%** vs 71.67%) maupun *F1-Score* (**0.2063** vs 0.1408) karena algoritma *gradient boosting* lebih efektif menangkap pola kesalahan prediksi secara bertahap pada data tabular berukuran besar.
-* **Kenapa nilai F1-Score relatif kecil meskipun akurasi ~72%?**
-  Karena dataset `cell2celltrain.csv` mengalami *class imbalance* (jumlah pelanggan *Tidak Churn* jauh lebih banyak daripada *Churn*). Pada kondisi ini, model default cenderung memprioritaskan kelas mayoritas. Oleh karena itu, dashboard dilengkapi fitur **Threshold Tuning** agar tim bisnis dapat menurunkan ambang batas (misalnya ke `0.40`) untuk menangkap lebih banyak pelanggan berisiko churn.
-* **Apa arti bisnis dari fitur `Revenue at Risk`?**
-  Fitur ini menjumlahkan `MonthlyRevenue` dari seluruh pelanggan yang diprediksi *Churn*. Pada uji batch terhadap 51.047 pelanggan dengan threshold `0.40`, ditemukan **9.556 pelanggan berisiko churn** dengan potensi pendapatan hilang sebesar **$561.711,94/bulan**—angka ini membantu perusahaan menentukan anggaran program retensi secara terukur.
-* **Bagaimana penanganan kolom teks/kategori saat upload CSV?**
-  Sistem mengambil urutan kolom langsung dari model (`feature_names_in_` / `get_booster().feature_names`), otomatis membuang kolom non-fitur seperti `CustomerID` dan `Churn`, serta mengonversi kolom kategorikal (misalnya `ServiceArea`, `MaritalStatus`) menjadi representasi numerik sebelum diprediksi.
